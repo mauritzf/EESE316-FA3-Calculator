@@ -1,0 +1,151 @@
+/* =========================================
+   EESE316 FA3 - CSS Styling
+   Author: Mauritz Ferreira
+========================================= */
+
+/* Import Google Font similar to the brief */
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&display=swap');
+
+/* Global Reset and Variables */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'League Spartan', sans-serif;
+}
+
+body {
+    background-color: #3a4764; /* Main background color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Main Calculator Container */
+.calculator {
+    width: 100%;
+    max-width: 540px; /* Desktop width limit */
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Header */
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    color: white;
+}
+
+.calc-header h1 {
+    font-size: 32px;
+}
+
+.theme-label {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* Screen / Display Area */
+.screen {
+    background-color: #182034;
+    padding: 30px 24px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    word-wrap: break-word;
+    word-break: break-all;
+}
+
+.previous-operand {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 20px;
+    min-height: 24px;
+}
+
+.current-operand {
+    color: white;
+    font-size: 48px;
+    font-weight: 700;
+}
+
+/* Keypad Grid Layout */
+.keypad {
+    background-color: #232c43;
+    padding: 30px;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+/* General Button Styling */
+.btn {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background-color: #eae3dc;
+    color: #444b5a;
+    font-size: 32px;
+    padding: 15px 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 0 #b4a597;
+    transition: filter 0.1s;
+}
+
+.btn:active {
+    filter: brightness(1.2);
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #b4a597;
+}
+
+/* Specific Button Colors (DEL, RESET, EQUALS) */
+.btn-del, .btn-reset {
+    background-color: #637097;
+    color: white;
+    font-size: 20px;
+    box-shadow: 0 4px 0 #404e72;
+}
+
+.btn-del:active, .btn-reset:active {
+    box-shadow: 0 2px 0 #404e72;
+}
+
+.btn-equals {
+    background-color: #d03f2f;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 4px 0 #93261a;
+}
+
+.btn-equals:active {
+    box-shadow: 0 2px 0 #93261a;
+}
+
+.span-two {
+    grid-column: span 2;
+}
+
+/* =========================================
+   Media Queries (Responsive Design)
+========================================= */
+@media (max-width: 500px) {
+    .keypad {
+        padding: 24px;
+        gap: 15px;
+    }
+    
+    .btn {
+        font-size: 28px;
+        padding: 12px 10px;
+    }
+    
+    .current-operand {
+        font-size: 40px;
+    }
+}
